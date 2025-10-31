@@ -3,7 +3,7 @@ name = "python_scaffold"
 version = "0.1.0"
 description = "A scaffold for a Python project"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.13"
 dependencies = []
 
 [project.optional-dependencies]
