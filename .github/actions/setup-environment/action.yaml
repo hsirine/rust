@@ -1,0 +1,11 @@
+name: "Setup environment"
+description: "Sets up Rust and installs system dependencies"
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Rust
+      uses: actions/setup-rust@v5
+
+    - name: Add Clippy
+      run: rustup component add clippy
+      shell: bash

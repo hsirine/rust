@@ -1,35 +1,25 @@
+image: rust:latest
+
 stages:
   - test
   - lint
 
-variables:
-  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
-
-cache:
-  paths:
-    - .cache/pip
-    - .venv/
 
 before_script:
-  - apt-get update -qq && apt-get install -y -qq git
-  - pip install uv
-  - uv sync --extra dev --extra test
-
+  - rustup component add clippy
+  
+  
 test:
   stage: test
-  image: python:3.11
   script:
-    - uv run pytest
-  coverage: '/TOTAL.*\s+(\d+%)$/'
-
-format-check:
-  stage: lint
-  image: python:3.11
-  script:
-    - uv run ruff format --check
+    - cargo test --verbose
+  rules:
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+  
 
 lint:
   stage: lint
-  image: python:3.11
   script:
-    - uv run ruff check
+    - cargo clippy --all-targets --all-features -- -D warnings
+  rules:
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'

@@ -2,80 +2,54 @@ This file provides guidance to the Code agent when working with code in this rep
 
 ## Project Overview
 
-This is a Python scaffold project for BeyondCoding using `uv` for dependency management.
+This is a minimal Rust scaffold project (`rust_scaffold`) set up with Cargo. The project follows a library-binary architecture where the main logic lives in `src/lib.rs` and is used by the binary in `src/main.rs`.
 
-## Dependencies & Package Management
+## Build and Development Commands
 
-- **Package Manager**: `uv` (Python package manager)
-- **Python Version**: 3.13+
-- **Install dependencies**: `uv sync`
-- **Install with dev dependencies**: `uv sync --extra dev --extra test`
-
-## Common Commands
-
-### Running the Application
+**Build the project:**
 ```bash
-uv run python main.py
+cargo build
 ```
 
-### Testing
+**Run the application:**
 ```bash
-# Run all tests
-uv run pytest
-
-# Run a specific test file
-uv run pytest tests/test_hello.py
-
-# Run a specific test function
-uv run pytest tests/test_hello.py::test_get_hello_message
+cargo run
 ```
 
-### Code Quality
-
-**Formatting:**
+**Run tests:**
 ```bash
-# Format code
-uv run ruff format
-
-# Check formatting without modifying
-uv run ruff format --check
+cargo test
 ```
 
-**Linting:**
+**Run a single test:**
 ```bash
-# Lint code
-uv run ruff check
+cargo test <test_name>
 ```
 
-## CI/CD Pipeline
+**Lint with Clippy:**
+```bash
+cargo clippy --all-targets --all-features -- -D warnings
+```
 
-The project uses GitLab CI with three jobs:
-1. **test**: Runs pytest with Python 3.11
-2. **format-check**: Verifies code formatting with ruff
-3. **lint**: Runs ruff linting checks
+Note: The CI pipeline enforces zero warnings with Clippy.
 
-All CI jobs install dependencies using `uv sync --extra dev --extra test`.
+## Architecture
 
-## Code Architecture
+- **src/lib.rs**: Contains the library code and associated tests. All public functions should be implemented here.
+- **src/main.rs**: Binary entry point that imports and uses functions from the library crate.
 
-- **Entry Point**: `main.py` - Simple entry point that calls `python_scaffold.hello.get_hello_message()`
-- **Package**: `python_scaffold/` - Main package directory containing application code
-- **Tests**: `tests/` - Test directory using pytest
+This separation allows the library to be used both as a standalone binary and potentially as a library crate in other projects.
 
-This is a minimal scaffold intended to be replaced with actual application code. The example `get_hello_message()` function in `python_scaffold/hello.py:1` should be removed when building real functionality.
+## CI/CD
 
-## Ruff Configuration
+The project uses GitLab CI with two stages:
+- **test**: Runs `cargo test --verbose`
+- **lint**: Runs `cargo clippy` with warnings treated as errors
 
-- **Line length**: 88 characters
-- **Quote style**: Double quotes
-- **Lint rules**: E (pycodestyle errors), F (pyflakes), W (pycodestyle warnings), I (isort)
+Both stages only run on merge request events.
 
 ## Guidelines
 
 - The repository is hosted on GitLab. A `.gitlab-ci.yml` file should be present
   and updated when necessary.
-- Always run the `uv run ruff format` command before committing.
-- Update the `.env.example` file when new required environment variables are added.
-- Replace `python_scaffold` with a proper project name once a user starts updating
-  the scaffold.
-
+- Always run the `cargo fmt` command before committing.

@@ -1,50 +1,22 @@
-# Python Scaffold
+# Rust scaffold
 
-A Python project scaffold for BeyondCoding.
+This scaffold is a minimal Rust project bootstrapped with Cargo, designed to provide a clean and practical starting point.
 
-## Getting Started
+## Install Dependencies and build the project
+Rust automatically handles dependencies via Cargo.
 
-### Prerequisites
-
-- Python 3.13 or higher
-- uv (for dependency management)
-
-### Installation
-
-```bash
-uv sync
+```
+cargo build
 ```
 
-### Running the Application
+## Run the project
 
-```bash
-uv run python main.py
+```
+cargo build
 ```
 
-### Testing
+## Run tests
 
-```bash
-uv run pytest
 ```
-
-### Development
-
-To install development dependencies:
-
-```bash
-uv sync --extra dev
-```
-
-### Code Formatting
-
-Format code with ruff:
-
-```bash
-uv run ruff format
-```
-
-Check formatting:
-
-```bash
-uv run ruff format --check
+cargo test
 ```
