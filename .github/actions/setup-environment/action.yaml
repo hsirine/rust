@@ -4,7 +4,7 @@ runs:
   using: "composite"
   steps:
     - name: Set up Rust
-      uses: actions/setup-rust@v5
+      uses:  dtolnay/rust-toolchain@stable
 
     - name: Add Clippy
       run: rustup component add clippy
